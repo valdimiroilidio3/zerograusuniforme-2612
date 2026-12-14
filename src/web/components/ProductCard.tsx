@@ -56,6 +56,7 @@ const ProductCard = ({ product, index = 0 }: Props) => {
           </button>
         </div>
 
+        {product.photoCredit && <p className="mt-1 text-[9px] text-gray-500">Foto de referência · {product.photoCredit.author} · {product.photoCredit.license}</p>}
         {/* Info */}
         <div className="pt-2 px-0.5">
           {/* Color swatches — hover to preview */}
