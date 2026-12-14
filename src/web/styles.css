@@ -163,7 +163,7 @@ body { -ms-overflow-style: none; scrollbar-width: none; }
 
 /* ── Image lazy fade ──────────────────────────────────────────────── */
 img { transition: opacity 0.3s ease; }
-img[loading="lazy"] { opacity: 0; }
+
 img.loaded { opacity: 1; }
 
 /* ── Scrollbar hide utility ───────────────────────────────────────── */

@@ -128,11 +128,11 @@ export default function ProductDetail() {
       <div className="pb-44 page-enter">
         {/* Image */}
         <div className="px-4 pt-3">
-          <div className="relative rounded-3xl overflow-hidden bg-[#F0F0F0] aspect-square">
+          <div className="relative rounded-3xl overflow-hidden bg-white aspect-square">
             <img
               src={getProductImage(product, selectedColor?.name)}
-              alt={`${product.name} - ${selectedColor?.name || ""}`}
-              className="w-full h-full object-cover transition-opacity duration-200"
+              alt={product.name}
+              className="w-full h-full object-contain transition-opacity duration-200"
               key={selectedColor?.name}
             />
 
@@ -149,6 +149,9 @@ export default function ProductDetail() {
               </div>
             )}
           </div>
+          {product.image.startsWith("/products/") && (
+            <p className="mt-2 text-[11px] text-gray-500">Imagem ilustrativa gerada por IA. A cor apresentada pode diferir da selecionada.</p>
+          )}
         </div>
 
         {/* Price + Title */}

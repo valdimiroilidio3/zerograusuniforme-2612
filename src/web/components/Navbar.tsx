@@ -13,7 +13,7 @@ const Navbar = ({ title, back }: NavbarProps) => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { isOpen: searchOpen, setIsOpen: setSearchOpen } = useSearchStore();
   const [searchInput, setSearchInput] = useState("");
-  const [, navigate] = useLocation();
+  const [location, navigate] = useLocation();
   const totalItems = useCartStore((s) => s.totalItems());
 
   const handleSearch = (e: React.FormEvent) => {
@@ -29,26 +29,45 @@ const Navbar = ({ title, back }: NavbarProps) => {
     { to: "/",          label: "Início" },
     { to: "/produtos",  label: "Produtos" },
     { to: "/escolas",   label: "Escolas Parceiras" },
-    { to: "/rastrear",  label: "Rastrear Encomenda" },
+    { to: "/personalizados", label: "Personalizados" },
     { to: "/contacto",  label: "Contacto" },
   ];
 
   return (
     <>
-      <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-[#EBEBEB]" style={{ maxWidth: 480, margin: "0 auto" }}>
-        <div className="flex items-center justify-between px-4 h-14">
+      <header className="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-black/[0.06]">
+        <div className="hidden lg:flex max-w-[1280px] mx-auto h-[72px] px-6 xl:px-8 items-center gap-5 xl:gap-10">
+          <Link href="/" className="flex items-center gap-3 shrink-0" aria-label="Zero Graus — início">
+            <img src="/logo.png" alt="" className="w-10 h-10 object-contain" />
+            <span className="leading-tight"><span className="block text-[15px] font-bold tracking-[-.04em]">ZERO GRAUS<span className="text-blue-700">.</span></span><span className="block text-[9px] font-medium tracking-[.12em] text-gray-400 uppercase">Uniformes & equipamentos</span></span>
+          </Link>
+          <nav aria-label="Navegação principal" className="flex items-center justify-center gap-4 xl:gap-7 flex-1">
+            {links.map((link) => (
+              <Link key={link.to} href={link.to} aria-current={location === link.to ? "page" : undefined} className={`text-[12px] font-medium whitespace-nowrap transition-colors hover:text-black ${location === link.to ? "text-blue-700" : "text-slate-500"}`}>
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+          <div className="flex items-center gap-3">
+            <button onClick={() => setSearchOpen(true)} aria-label="Pesquisar produtos" className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-slate-100"><Search size={19} /></button>
+            <Link href="/carrinho" aria-label={`Carrinho, ${totalItems} produtos`} className="relative w-10 h-10 flex items-center justify-center rounded-full hover:bg-slate-100"><ShoppingBag size={19} />{totalItems > 0 && <span className="absolute top-0 right-0 bg-blue-700 text-white rounded-full min-w-4 h-4 px-1 text-[9px] flex items-center justify-center">{totalItems}</span>}</Link>
+            <a href={waUrl("Olá! Gostaria de solicitar um orçamento.")} target="_blank" rel="noopener noreferrer" className="bg-[#111827] text-white rounded-full px-5 py-2.5 text-xs font-medium hover:bg-blue-700 transition-colors whitespace-nowrap">Pedir orçamento ↗</a>
+          </div>
+        </div>
+        <div className="flex lg:hidden items-center justify-between px-4 h-14">
           {/* Left */}
           {back ? (
             <button
               onClick={() => window.history.length > 1 ? window.history.back() : navigate(back)}
-              className="w-9 h-9 flex items-center justify-center rounded-full bg-[#F7F7F7] active:bg-gray-200 transition-colors"
+              className="w-9 h-9 flex items-center justify-center rounded-full bg-black/[0.035] active:bg-gray-200 transition-colors"
             >
               <ChevronLeft size={20} strokeWidth={2.5} />
             </button>
           ) : (
             <button
               onClick={() => setMobileOpen(true)}
-              className="w-9 h-9 flex items-center justify-center rounded-full bg-[#F7F7F7] active:bg-gray-200 transition-colors"
+              aria-label="Abrir menu"
+              className="w-9 h-9 flex items-center justify-center rounded-full bg-black/[0.035] active:bg-gray-200 transition-colors"
             >
               <Menu size={18} strokeWidth={2} />
             </button>
@@ -61,7 +80,7 @@ const Navbar = ({ title, back }: NavbarProps) => {
             </span>
           ) : (
             <Link href="/" className="absolute left-1/2 -translate-x-1/2">
-              <span className="text-lg font-black tracking-tighter">ZERO GRAUS</span>
+              <span className="text-[15px] font-bold tracking-[-.04em]er">ZERO GRAUS</span>
             </Link>
           )}
 
@@ -69,7 +88,8 @@ const Navbar = ({ title, back }: NavbarProps) => {
           <div className="flex items-center gap-1">
             <button
               onClick={() => setSearchOpen(true)}
-              className="w-9 h-9 flex items-center justify-center rounded-full bg-[#F7F7F7] active:bg-gray-200 transition-colors"
+              aria-label="Pesquisar"
+              className="w-9 h-9 flex items-center justify-center rounded-full bg-black/[0.035] active:bg-gray-200 transition-colors"
             >
               <Search size={17} strokeWidth={2} />
             </button>
@@ -81,7 +101,7 @@ const Navbar = ({ title, back }: NavbarProps) => {
       {mobileOpen && (
         <div className="fixed inset-0 z-[60] flex" onClick={() => setMobileOpen(false)}>
           <div
-            className="w-[280px] bg-white h-full flex flex-col shadow-2xl"
+            className="w-[min(86vw,320px)] bg-white/95 backdrop-blur-2xl h-full flex flex-col shadow-2xl"
             style={{ animation: "slideInLeft 0.25s cubic-bezier(0.16,1,0.3,1)" }}
             onClick={(e) => e.stopPropagation()}
           >
@@ -96,6 +116,7 @@ const Navbar = ({ title, back }: NavbarProps) => {
               </div>
               <button
                 onClick={() => setMobileOpen(false)}
+                aria-label="Fechar menu"
                 className="w-8 h-8 flex items-center justify-center rounded-full bg-[#F7F7F7]"
               >
                 <X size={16} />
@@ -109,7 +130,7 @@ const Navbar = ({ title, back }: NavbarProps) => {
                   key={l.to}
                   href={l.to}
                   onClick={() => setMobileOpen(false)}
-                  className="text-sm font-bold text-gray-800 py-3 px-4 rounded-xl hover:bg-[#F7F7F7] active:bg-gray-100 transition-colors"
+                  className="text-[15px] font-medium text-gray-800 py-4 px-4 rounded-2xl hover:bg-[#F7F7F7] active:bg-gray-100 transition-colors"
                 >
                   {l.label}
                 </Link>
@@ -137,7 +158,7 @@ const Navbar = ({ title, back }: NavbarProps) => {
 
       {/* ── SEARCH OVERLAY ──────────────────────────────────────── */}
       {searchOpen && (
-        <div className="fixed inset-0 z-[60] bg-white flex flex-col" style={{ maxWidth: 480, margin: "0 auto", animation: "fadeIn 0.2s ease" }}>
+        <div className="fixed inset-0 z-[60] bg-white flex flex-col max-w-[480px] mx-auto shadow-2xl" style={{ animation: "fadeIn 0.2s ease" }}>
           <div className="flex items-center gap-3 px-4 py-4 border-b border-[#EBEBEB]">
             <button
               onClick={() => setSearchOpen(false)}

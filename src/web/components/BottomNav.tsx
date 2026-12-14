@@ -18,11 +18,11 @@ const BottomNav = () => {
 
   return (
     <nav
-      className="fixed bottom-0 left-1/2 -translate-x-1/2 z-50 bg-white/95 backdrop-blur-md"
+      className="lg:hidden fixed bottom-0 left-1/2 -translate-x-1/2 z-50 bg-white/85 backdrop-blur-xl"
       style={{
         width: "100%",
         maxWidth: 480,
-        borderTop: "1px solid #EBEBEB",
+        borderTop: "1px solid rgba(0,0,0,0.06)",
         paddingBottom: "env(safe-area-inset-bottom, 0px)",
       }}
     >
@@ -36,11 +36,11 @@ const BottomNav = () => {
               className="flex flex-col items-center gap-0.5 relative min-w-[56px] py-1"
             >
               {/* Active pill background */}
-              <div className={`relative flex items-center justify-center w-10 h-7 rounded-xl transition-all duration-200 ${item.active ? "bg-black" : ""}`}>
+              <div className={`relative flex items-center justify-center w-10 h-7 rounded-xl transition-all duration-200 ${item.active ? "bg-blue-50" : ""}`}>
                 <Icon
                   size={19}
                   strokeWidth={item.active ? 2.5 : 1.8}
-                  className={item.active ? "text-white" : "text-gray-400"}
+                  className={item.active ? "text-blue-700" : "text-gray-400"}
                 />
                 {item.badge != null && item.badge > 0 && (
                   <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#1D4ED8] text-white text-[9px] font-black flex items-center justify-center leading-none">
@@ -48,7 +48,7 @@ const BottomNav = () => {
                   </span>
                 )}
               </div>
-              <span className={`text-[9px] font-bold transition-colors duration-200 ${item.active ? "text-black" : "text-gray-400"}`}>
+              <span className={`text-[9px] font-bold transition-colors duration-200 ${item.active ? "text-blue-700" : "text-gray-400"}`}>
                 {item.label}
               </span>
             </Link>

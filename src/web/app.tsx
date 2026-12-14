@@ -60,7 +60,7 @@ function WhatsAppFAB() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Contactar via WhatsApp"
-      className="fixed bottom-20 right-4 z-40 flex items-center justify-center w-13 h-13 rounded-full shadow-lg transition-transform active:scale-95 hover:scale-105"
+      className="fixed bottom-20 lg:bottom-6 right-4 lg:right-8 z-40 flex items-center justify-center w-13 h-13 rounded-full shadow-lg transition-transform active:scale-95 hover:scale-105"
       style={{ background: "#25D366", width: 52, height: 52 }}
     >
       <svg viewBox="0 0 24 24" width="26" height="26" fill="white" xmlns="http://www.w3.org/2000/svg">
