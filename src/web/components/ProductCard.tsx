@@ -34,11 +34,11 @@ const ProductCard = ({ product, index = 0 }: Props) => {
     <Link href={`/produto/${product.id}`} className="block card-press">
       <div style={{ animationDelay: `${index * 60}ms` }}>
         {/* Image */}
-        <div className="relative rounded-2xl overflow-hidden bg-[#F0F0F0] aspect-square">
+        <div className="relative rounded-2xl overflow-hidden bg-white aspect-square">
           <img
             src={displayImage}
             alt={product.name}
-            className="img-zoom w-full h-full object-cover"
+            className="img-zoom w-full h-full object-contain"
             loading="lazy"
             key={displayImage}
           />
