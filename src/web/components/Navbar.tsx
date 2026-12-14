@@ -28,6 +28,7 @@ const Navbar = ({ title, back }: NavbarProps) => {
   const links = [
     { to: "/",          label: "Início" },
     { to: "/produtos",  label: "Produtos" },
+    { to: "/colecao-escolar", label: "Coleção escolar" },
     { to: "/escolas",   label: "Escolas Parceiras" },
     { to: "/personalizados", label: "Personalizados" },
     { to: "/contacto",  label: "Contacto" },
@@ -38,7 +39,7 @@ const Navbar = ({ title, back }: NavbarProps) => {
       <header className="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-black/[0.06]">
         {location === "/" && <div className="hidden lg:flex bg-[#111] text-white items-center justify-between px-[5vw] h-8 text-[9px] font-medium tracking-[.12em] uppercase"><span>Uniformes para quem faz a diferença</span><div className="flex items-center gap-6"><Link href="/escolas">Escolas parceiras</Link><Link href="/contacto">Contacto</Link></div></div>}
         {location === "/" && <div className="hidden lg:grid grid-cols-[1fr_auto_1fr] items-center h-[76px] px-[5vw] bg-[#eeece8]/95">
-          <nav aria-label="Navegação principal" className="flex items-center gap-6 xl:gap-9 text-[10px] font-semibold tracking-[.13em] uppercase"><Link href="/produtos?categoria=escolar">Escolar</Link><Link href="/produtos?categoria=profissional">Profissional</Link><Link href="/produtos?categoria=seguran%C3%A7a">Segurança</Link></nav>
+          <nav aria-label="Navegação principal" className="flex items-center gap-6 xl:gap-9 text-[10px] font-semibold tracking-[.13em] uppercase"><Link href="/colecao-escolar">Coleção escolar</Link><Link href="/produtos?categoria=profissional">Profissional</Link><Link href="/produtos?categoria=seguran%C3%A7a">Segurança</Link></nav>
           <Link href="/" aria-label="Zero Graus — início" className="text-[24px] xl:text-[29px] font-black tracking-[-.07em] whitespace-nowrap">ZERO GRAUS<span className="text-blue-700">.</span></Link>
           <div className="flex items-center justify-end gap-5 xl:gap-7"><button onClick={() => setSearchOpen(true)} aria-label="Pesquisar produtos" className="flex items-center gap-2 text-[10px] font-semibold tracking-[.1em] uppercase hover:text-blue-700"><Search size={17} /> <span className="hidden xl:inline">Pesquisar</span></button><Link href="/carrinho" aria-label={`Carrinho, ${totalItems} produtos`} className="flex items-center gap-2 text-[10px] font-semibold tracking-[.1em] uppercase hover:text-blue-700"><ShoppingBag size={17} /> <span>Carrinho ({totalItems})</span></Link></div>
         </div>}

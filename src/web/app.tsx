@@ -6,6 +6,7 @@ import { loadSettings, waUrl } from "./lib/settings";
 
 // Storefront pages (eager — carregam na visita inicial)
 import Index from "./pages/index";
+import ColecaoCamisas from "./pages/colecao-camisas";
 import Products from "./pages/products";
 import ProductDetail from "./pages/product-detail";
 import Cart from "./pages/cart";
@@ -32,6 +33,7 @@ import BottomNav from "./components/BottomNav";
 
 const PAGE_TITLES: Record<string, string> = {
   "/produtos":        "Produtos",
+  "/colecao-escolar": "Coleção escolar",
   "/carrinho":        "Carrinho",
   "/escolas":         "Escolas",
   "/personalizados":  "Personalizados",
@@ -145,6 +147,7 @@ function AppRoutes() {
       <Switch>
         <Route path="/" component={Index} />
         <Route path="/produtos" component={Products} />
+        <Route path="/colecao-escolar" component={ColecaoCamisas} />
         <Route path="/produto/:id" component={ProductDetail} />
         <Route path="/carrinho" component={Cart} />
         <Route path="/escolas" component={Schools} />
