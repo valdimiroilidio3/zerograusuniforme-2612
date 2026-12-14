@@ -63,10 +63,7 @@ body {
   overflow-x: hidden;
 }
 
-#root {
-  max-width: 1440px;
-  margin: 0 auto;
-}
+#root { width: 100%; margin: 0 auto; }
 
 /* Hide scrollbar but keep scroll */
 body::-webkit-scrollbar { display: none; }
@@ -178,3 +175,13 @@ input:focus, textarea:focus, select:focus {
 
 /* ── Horizontal overflow guard ────────────────────────────────────── */
 .overflow-guard { overflow-x: hidden; max-width: 100%; }
+
+/* Editorial desktop landing: fixed background layers create independent scroll depth. */
+.editorial-landing { color: #111; }
+.editorial-parallax { background-size: cover; background-position: center; background-repeat: no-repeat; background-attachment: fixed; }
+.editorial-hero { background-image: url('/editorial-hero.jpg'); background-color: #e9e7e2; }
+.editorial-work { background-image: url('/editorial-work.jpg'); background-color: #e6e6e4; }
+.editorial-button { display: inline-flex; gap: 28px; align-items: center; justify-content: center; background: #101010; color: white; padding: 17px 24px; text-transform: uppercase; font-size: 10px; font-weight: 700; letter-spacing: .12em; transition: background .2s; }
+.editorial-button:hover { background: #1d4ed8; }
+.editorial-text-link { display: inline-flex; gap: 10px; align-items: center; border-bottom: 1px solid currentColor; padding-bottom: 5px; font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+@media (prefers-reduced-motion: reduce) { .editorial-parallax { background-attachment: scroll; } }

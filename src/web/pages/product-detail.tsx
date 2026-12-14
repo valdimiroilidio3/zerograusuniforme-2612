@@ -149,6 +149,9 @@ export default function ProductDetail() {
               </div>
             )}
           </div>
+          {product.photoCredit && (
+            <p className="mt-2 text-[11px] text-gray-500">Fotografia de referência; o produto e a cor selecionada podem ser diferentes. Foto: <a href={product.photoCredit.source} target="_blank" rel="noopener noreferrer" className="underline">{product.photoCredit.author}</a> · <a href={product.photoCredit.licenseUrl} target="_blank" rel="noopener noreferrer" className="underline">{product.photoCredit.license}</a>.</p>
+          )}
           {product.image.startsWith("/products/") && (
             <p className="mt-2 text-[11px] text-gray-500">Imagem ilustrativa gerada por IA. A cor apresentada pode diferir da selecionada.</p>
           )}

@@ -13,6 +13,8 @@ export interface Product {
   image: string;
   /** Optional per-color image overrides. Key = color name (e.g. "Branco") */
   colorImages?: Record<string, string>;
+  /** Attribution for a reference photo, not an exact image of stock. */
+  photoCredit?: { author: string; source: string; license: string; licenseUrl: string };
   category: string;
   sizes: string[];
   colors: ColorOption[];
@@ -705,7 +707,8 @@ export const products: Product[] = [
     name: "Gravata Escolar",
     description: "Gravata escolar em poliéster de fácil lavagem. Clip de fixação incluído.",
     price: 150, originalPrice: 200,
-    image: "/cat-school.jpg",
+    image: "/product-photos/gravata-azul.png",
+    photoCredit: { author: "Kris Alekseych Karlov", source: "https://commons.wikimedia.org/wiki/File:Pratt_Knot.png", license: "CC0 1.0", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/" },
     category: "escolar",
     sizes: ["Único"],
     colors: [C.AzulMarinho, C.Preto, C.Vermelho, C.Verde, C.Bordeaux, C.Cinza, C.Roxo],
@@ -717,7 +720,8 @@ export const products: Product[] = [
     name: "Cinto Escolar Ajustável",
     description: "Cinto escolar em couro sintético com fivela metálica. Compatível com todas as calças.",
     price: 180,
-    image: "/cat-school.jpg",
+    image: "/product-photos/cinto-preto.jpg",
+    photoCredit: { author: "CEphoto, Uwe Aranas", source: "https://commons.wikimedia.org/wiki/File:Germany_Belt-and-Buckle-02.jpg", license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/" },
     category: "escolar",
     sizes: ["Único"],
     colors: [C.Preto, C.Castanho, C.AzulMarinho],

@@ -265,6 +265,43 @@ function ProductSkeleton() {
   );
 }
 
+function DesktopLanding({ products, loading }: { products: ReturnType<typeof useProducts>["products"]; loading: boolean }) {
+  const categories = [
+    { title: "Escolar", sub: "Para cada novo começo.", image: "/cat-school.jpg", href: "/produtos?categoria=escolar" },
+    { title: "Profissional", sub: "Feito para o seu dia a dia.", image: "/cat-professional.jpg", href: "/produtos?categoria=profissional" },
+    { title: "Segurança", sub: "Proteção para ir mais longe.", image: "/cat-safety.jpg", href: "/produtos?categoria=seguran%C3%A7a" },
+  ];
+  const highlights = products.filter((product) => product.featured).slice(0, 4);
+  return (
+    <div className="editorial-landing hidden lg:block">
+      <section className="editorial-hero editorial-parallax relative flex min-h-[calc(100svh-108px)] items-center overflow-hidden" aria-label="Coleção Zero Graus">
+        <div className="absolute inset-0 bg-gradient-to-r from-[#e9e7e2]/70 via-transparent to-transparent" />
+        <div className="relative w-full h-full min-h-[calc(100svh-108px)] px-[7vw] flex flex-col justify-center">
+          <p className="text-[10px] tracking-[.32em] font-semibold uppercase leading-[2.1]">Uniformes que<br />acompanham<br />a sua história <span className="inline-block w-8 h-px align-middle bg-black ml-2" /></p>
+          <h1 className="mt-8 max-w-[720px] text-[clamp(5rem,11vw,12rem)] leading-[.79] tracking-[-.085em] font-black uppercase">Zero<br />Graus<span className="text-blue-700">.</span></h1>
+          <div className="mt-12 flex items-center gap-8"><Link href="/produtos" className="editorial-button">Explorar coleção <span>↗</span></Link><Link href="/escolas" className="editorial-text-link">Para escolas <span>↗</span></Link></div>
+          <p className="absolute right-[7vw] bottom-12 text-[10px] font-semibold tracking-[.25em] uppercase leading-[2]">Feito para<br />ir mais<br />longe <span className="inline-block w-8 h-px align-middle bg-black ml-2" /></p>
+          <a href="#colecoes" className="absolute left-[7vw] bottom-8 text-[9px] uppercase tracking-[.2em] text-black/60">Descobrir mais ↓</a>
+        </div>
+      </section>
+
+      <section id="colecoes" className="bg-[#101010] text-white px-[7vw] py-9 xl:py-12 grid grid-cols-3 gap-8 xl:gap-16">
+        {categories.map((category, index) => <Link href={category.href} key={category.title} className="group flex items-center gap-5 xl:gap-7 min-w-0"><div className="w-24 h-28 xl:w-28 xl:h-32 shrink-0 overflow-hidden bg-neutral-700"><img src={category.image} alt="" className="w-full h-full object-cover grayscale group-hover:scale-105 transition-transform duration-700" loading="lazy" /></div><div><span className="text-[9px] tracking-[.2em] text-white/45">0{index + 1} / COLEÇÃO</span><h2 className="text-lg font-semibold uppercase tracking-[.06em] mt-2">{category.title}</h2><p className="text-xs text-white/60 mt-2">{category.sub}</p><span className="inline-block mt-4 text-[9px] font-semibold uppercase tracking-[.12em] border-b border-white/50 pb-1">Explorar →</span></div></Link>)}
+      </section>
+
+      <section className="editorial-work editorial-parallax min-h-[75vh] flex items-center relative">
+        <div className="absolute inset-0 bg-gradient-to-r from-[#e6e6e4]/80 via-[#e6e6e4]/30 to-transparent" />
+        <div className="relative px-[7vw] py-28 max-w-[580px]"><p className="text-[10px] tracking-[.28em] uppercase font-semibold">Para quem faz acontecer</p><h2 className="mt-7 text-[clamp(4rem,7vw,7rem)] font-black leading-[.9] tracking-[-.06em] uppercase">Feito<br />para si.</h2><p className="mt-6 text-sm leading-relaxed max-w-[260px]">Conforto e presença para acompanhar cada desafio, todos os dias.</p><Link href="/produtos?categoria=profissional" className="editorial-button mt-8 inline-flex">Ver profissional <span>↗</span></Link></div>
+      </section>
+
+      <section className="bg-[#e9e8e4] px-[7vw] py-10 grid grid-cols-3 gap-8">{TRUST.map((item) => { const Icon = item.icon; return <div className="flex items-center gap-4" key={item.label}><Icon size={29} strokeWidth={1.3} /><div><h3 className="uppercase text-[10px] tracking-[.1em] font-bold">{item.label}</h3><p className="text-xs text-neutral-500 mt-1">{item.sub}</p></div></div>; })}</section>
+      <section className="bg-[#f8f7f5] px-[7vw] py-20"><div className="flex items-end justify-between mb-9"><div><p className="text-[10px] font-semibold uppercase tracking-[.25em] text-neutral-500">A seleção Zero Graus</p><h2 className="text-3xl xl:text-4xl font-bold tracking-[-.04em] uppercase mt-3">Em destaque</h2></div><Link href="/produtos" className="editorial-text-link">Ver todos ↗</Link></div><div className="grid grid-cols-4 gap-5">{loading ? [1,2,3,4].map((i) => <ProductSkeleton key={i} />) : highlights.map((product, i) => <ProductCard key={product.id} product={product} index={i} />)}</div></section>
+      <section className="bg-[#111] text-white px-[7vw] py-20 flex justify-between items-end gap-12"><div><p className="text-[10px] tracking-[.25em] uppercase text-white/50">Vamos criar algo juntos</p><h2 className="text-4xl xl:text-6xl font-bold tracking-[-.05em] mt-5">A sua equipa, a sua identidade.</h2><p className="mt-4 text-sm text-white/60">Uniformes para escolas, empresas e instituições.</p></div><a href={waUrl("Olá! Gostaria de solicitar um orçamento de uniformes.")} target="_blank" rel="noopener noreferrer" className="shrink-0 border border-white/60 px-7 py-4 text-[10px] uppercase tracking-[.14em] font-bold hover:bg-white hover:text-black transition-colors">Pedir orçamento ↗</a></section>
+      <footer className="bg-[#111] text-white/50 border-t border-white/15 px-[7vw] py-7 flex justify-between text-[10px] uppercase tracking-[.14em]"><span>© Zero Graus · Moçambique</span><div className="flex gap-7"><Link href="/contacto">Contacto</Link><Link href="/escolas">Escolas</Link><Link href="/produtos">Produtos</Link></div></footer>
+    </div>
+  );
+}
+
 export default function Index() {
   usePageTitle();
   const { products, loading }    = useProducts();
@@ -273,7 +310,9 @@ export default function Index() {
   const featured    = products.filter((p) => p.featured).slice(0, 4);
 
   return (
-    <div className="pb-safe lg:pb-12 page-enter overflow-guard max-w-[1280px] mx-auto lg:px-8">
+    <>
+    <DesktopLanding products={products} loading={loading} />
+    <div className="lg:hidden pb-safe page-enter overflow-guard max-w-[1280px] mx-auto">
 
       {/* ── HERO CAROUSEL ─────────────────────────────────────────── */}
       <div className="px-4 pt-3 lg:hidden">
@@ -445,5 +484,6 @@ export default function Index() {
         </div>
       </div>
     </div>
+    </>
   );
 }
