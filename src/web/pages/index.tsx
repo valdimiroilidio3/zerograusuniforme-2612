@@ -21,7 +21,7 @@ export type HeroSlide = {
 const DEFAULT_HERO_SLIDES: HeroSlide[] = [
   {
     image: "/hero-1-school.jpg",
-    badge: "🎒 Volta às Aulas 2026",
+    badge: "🎒 Volta às Aulas",
     title: "Uniformes\nde Qualidade",
     sub: "Para escolas e empresas em Moçambique",
     ctaLabel: "VER PRODUTOS",
@@ -48,7 +48,7 @@ const DEFAULT_HERO_SLIDES: HeroSlide[] = [
   },
   {
     image: "/hero-4-kits.jpg",
-    badge: "🎒 Ano Lectivo 2026",
+    badge: "🎒 Ano Lectivo",
     title: "Kits\nEscolares",
     sub: "Tudo para a escola: mochilas, fardas, material",
     ctaLabel: "VER ESCOLAR",
@@ -118,7 +118,7 @@ function HeroCarousel() {
   return (
     <div
       className="relative rounded-3xl overflow-hidden select-none"
-      style={{ height: parseInt(getSettings().hero_height || "230") }}
+      style={{ height: Math.max(280, parseInt(getSettings().hero_height || "300", 10) || 300) }}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
@@ -140,12 +140,12 @@ function HeroCarousel() {
       ))}
 
       {/* Content */}
-      <div className="absolute inset-0 flex flex-col justify-between p-5 z-10">
+      <div className="absolute inset-0 flex flex-col justify-between p-6 z-10">
         <div>
-          <span className="inline-block bg-[#1D4ED8] text-white text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-widest mb-3">
+          <span className="inline-block bg-white/15 border border-white/20 backdrop-blur-md text-white text-[9px] font-semibold px-3 py-1.5 rounded-full uppercase tracking-[.15em] mb-4">
             {slide.badge}
           </span>
-          <h1 className="text-white text-3xl font-black leading-none tracking-tight">
+          <h1 className="text-white text-[34px] font-semibold leading-[1.02] tracking-[-.04em]">
             {slide.title.split("\n").map((line, i) => (
               <span key={i}>
                 {i === 0 ? line : <span style={{ color: "#93C5FD" }}>{line}</span>}
@@ -158,13 +158,13 @@ function HeroCarousel() {
         <div className="flex gap-2 items-end justify-between">
           <div className="flex gap-2">
             <Link href={slide.ctaHref}>
-              <button className="bg-white text-black text-xs font-black px-5 py-2.5 rounded-xl">
+              <button className="bg-white text-black text-xs font-semibold px-5 py-3 rounded-full">
                 {slide.ctaLabel}
               </button>
             </Link>
             <a
               href={waUrl("Olá! Gostaria de solicitar um orçamento.")}
-              className="bg-white/20 backdrop-blur border border-white/30 text-white text-xs font-bold px-4 py-2.5 rounded-xl"
+              className="bg-white/10 backdrop-blur border border-white/30 text-white text-xs font-semibold px-4 py-3 rounded-full"
               target="_blank" rel="noopener noreferrer"
             >
               ORÇAMENTO
@@ -177,6 +177,8 @@ function HeroCarousel() {
               <button
                 key={i}
                 onClick={() => goTo(i)}
+                aria-label={`Ir para slide ${i + 1}`}
+                aria-current={i === current ? "true" : undefined}
                 className={`rounded-full transition-all duration-300 ${
                   i === current
                     ? "w-5 h-1.5 bg-white"
@@ -190,14 +192,16 @@ function HeroCarousel() {
 
       {/* Arrow buttons */}
       <button
+        aria-label="Slide anterior"
         onClick={() => { prev(); setPaused(true); setTimeout(() => setPaused(false), 5500); }}
-        className="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-7 h-7 rounded-full bg-black/30 backdrop-blur-sm flex items-center justify-center text-white hover:bg-black/50 transition-colors"
+        className="hidden absolute left-3 top-1/2 -translate-y-1/2 z-20 w-7 h-7 rounded-full bg-black/30 backdrop-blur-sm flex items-center justify-center text-white hover:bg-black/50 transition-colors"
       >
         <ChevronLeft size={14} />
       </button>
       <button
+        aria-label="Slide seguinte"
         onClick={() => { next(); setPaused(true); setTimeout(() => setPaused(false), 5500); }}
-        className="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-7 h-7 rounded-full bg-black/30 backdrop-blur-sm flex items-center justify-center text-white hover:bg-black/50 transition-colors"
+        className="hidden absolute right-3 top-1/2 -translate-y-1/2 z-20 w-7 h-7 rounded-full bg-black/30 backdrop-blur-sm flex items-center justify-center text-white hover:bg-black/50 transition-colors"
       >
         <ChevronRight size={14} />
       </button>
@@ -206,6 +210,7 @@ function HeroCarousel() {
       <button
         onClick={() => setPaused(!paused)}
         className="absolute top-3 right-3 z-20 w-7 h-7 rounded-full bg-black/30 backdrop-blur-sm flex items-center justify-center text-white hover:bg-black/50 transition-colors"
+        aria-label={paused ? "Reproduzir carrossel" : "Pausar carrossel"}
         title={paused ? "Reproduzir" : "Pausar"}
       >
         {paused ? <Play size={12} className="ml-0.5" /> : <Pause size={12} />}
@@ -268,16 +273,33 @@ export default function Index() {
   const featured    = products.filter((p) => p.featured).slice(0, 4);
 
   return (
-    <div className="pb-safe page-enter overflow-guard">
+    <div className="pb-safe lg:pb-12 page-enter overflow-guard max-w-[1280px] mx-auto lg:px-8">
 
       {/* ── HERO CAROUSEL ─────────────────────────────────────────── */}
-      <div className="px-4 pt-3">
+      <div className="px-4 pt-3 lg:hidden">
         <HeroCarousel />
       </div>
+      <section className="hidden lg:flex relative overflow-hidden rounded-[30px] mt-5 min-h-[610px] bg-[#07111e] items-center" aria-label="Uniformes Zero Graus">
+        <img src="/hero-cinematic.jpg" alt="Estudante, profissional de saúde e trabalhador com uniformes" className="absolute inset-0 w-full h-full object-cover object-center" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#030b17]/90 via-[#061426]/55 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#030b17]/70 via-transparent to-[#030b17]/10" />
+        <div className="relative z-10 max-w-[650px] px-14 xl:px-20 py-20">
+          <span className="inline-flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[.24em] text-white/75"><span className="w-8 h-px bg-blue-300" /> Feito para ir mais longe</span>
+          <h1 className="mt-7 text-[60px] xl:text-[70px] leading-[1.02] font-semibold tracking-[-.055em] text-white">Para quem faz<br /><span className="text-[#bcd5ff]">a diferença.</span></h1>
+          <p className="mt-6 max-w-[410px] text-[16px] leading-[1.7] text-white/75">Uniformes e equipamentos que acompanham cada conquista. Na escola, no trabalho e em tudo o que vem a seguir.</p>
+          <div className="flex items-center gap-5 mt-9">
+            <Link href="/produtos" className="inline-flex items-center gap-3 rounded-full bg-white px-7 py-4 text-sm font-semibold text-[#0b1526] hover:bg-blue-100 transition-colors">Descobrir produtos <ChevronRight size={16} /></Link>
+            <a href={waUrl("Olá! Gostaria de solicitar um orçamento.")} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-sm font-semibold text-white hover:text-blue-200 transition-colors">Pedir orçamento <ChevronRight size={16} /></a>
+          </div>
+        </div>
+        <div className="absolute bottom-8 left-14 xl:left-20 right-14 xl:right-20 flex items-center justify-between border-t border-white/20 pt-5 text-[10px] font-medium tracking-[.16em] uppercase text-white/60">
+          <span>Zero Graus · Moçambique</span><span>Escolar &nbsp; / &nbsp; Profissional &nbsp; / &nbsp; Segurança</span>
+        </div>
+      </section>
 
       {/* ── TRUST STRIP ───────────────────────────────────────────── */}
-      <div className="px-4 pt-4">
-        <div className="bg-white rounded-2xl p-3 flex items-center justify-around">
+      <div className="px-4 pt-4 lg:px-0 lg:pt-6">
+        <div className="bg-white rounded-2xl p-3 flex items-center justify-around lg:py-6">
           {TRUST.map((t) => {
             const Icon = t.icon;
             const inner = (
@@ -289,13 +311,6 @@ export default function Index() {
                 <p className="text-[9px] text-gray-400 leading-tight">{t.sub}</p>
               </>
             );
-            if (t.label === "Qualidade garantida") {
-              return (
-                <a key={t.label} href="/admin" className="flex flex-col items-center gap-1 text-center">
-                  {inner}
-                </a>
-              );
-            }
             return (
               <div key={t.label} className="flex flex-col items-center gap-1 text-center">
                 {inner}
@@ -306,17 +321,17 @@ export default function Index() {
       </div>
 
       {/* ── CATEGORY PILLS ────────────────────────────────────────── */}
-      <div className="pt-5">
+      <div className="pt-5 lg:pt-14">
         <div className="px-4 flex items-center justify-between mb-3">
-          <h2 className="text-base font-black">Categorias</h2>
+          <h2 className="text-base lg:text-3xl font-black tracking-tight">Categorias</h2>
         </div>
-        <div className="px-4 flex gap-3 overflow-x-auto pb-1 scrollbar-hide">
+        <div className="px-4 flex gap-3 overflow-x-auto pb-1 scrollbar-hide lg:grid lg:grid-cols-6 lg:gap-4">
           {categories.map((cat) => {
             const Icon = catIcons[cat.id] || Shirt;
             return (
               <Link key={cat.id} href={`/produtos?categoria=${cat.slug}`}>
-                <div className="flex flex-col items-center gap-1.5 flex-shrink-0">
-                  <div className="w-16 h-16 rounded-2xl bg-white flex items-center justify-center shadow-sm">
+                <div className="flex flex-col items-center gap-1.5 flex-shrink-0 lg:bg-white lg:rounded-2xl lg:py-6 lg:hover:shadow-md lg:transition-shadow">
+                  <div className="w-16 h-16 rounded-2xl bg-white flex items-center justify-center shadow-sm lg:bg-blue-50 lg:shadow-none">
                     <Icon size={22} strokeWidth={1.8} className="text-gray-800" />
                   </div>
                   <span className="text-[10px] font-bold text-gray-700 text-center leading-tight" style={{ maxWidth: 64 }}>{cat.name}</span>
@@ -328,14 +343,14 @@ export default function Index() {
       </div>
 
       {/* ── NEW ARRIVALS ───────────────────────────────────────────── */}
-      <div className="px-4 pt-6">
+      <div className="px-4 pt-6 lg:pt-14">
         <div className="flex items-center justify-between mb-3">
-          <h2 className="text-base font-black">Novidades</h2>
+          <h2 className="text-base lg:text-3xl font-black tracking-tight">Novidades</h2>
           <Link href="/produtos" className="flex items-center gap-0.5 text-xs font-bold text-[#1D4ED8]">
             Ver todos <ChevronRight size={14} />
           </Link>
         </div>
-        <div className="grid grid-cols-2 gap-3 stagger">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-6 stagger">
           {loading
             ? [1,2,3,4].map(i => <ProductSkeleton key={i} />)
             : newArrivals.map((p, i) => <ProductCard key={p.id} product={p} index={i} />)
@@ -344,9 +359,9 @@ export default function Index() {
       </div>
 
       {/* ── PROMO BANNER ──────────────────────────────────────────── */}
-      <div className="px-4 pt-6">
+      <div className="px-4 pt-6 lg:pt-14">
         <Link href="/produtos?categoria=profissional">
-          <div className="rounded-3xl overflow-hidden bg-black p-5 flex items-center justify-between card-press">
+          <div className="rounded-3xl overflow-hidden bg-black p-5 lg:px-12 lg:py-10 flex items-center justify-between card-press">
             <div>
               <p className="text-white/50 text-[10px] font-bold uppercase tracking-widest mb-1">Profissional</p>
               <p className="text-white text-xl font-black leading-tight">Uniformes<br />para Empresas</p>
@@ -357,21 +372,21 @@ export default function Index() {
             <img
               src="/prod-labcoat.jpg"
               alt="Profissional"
-              className="w-28 h-32 object-cover rounded-2xl flex-shrink-0"
+              className="w-28 h-32 lg:w-48 lg:h-44 object-cover rounded-2xl flex-shrink-0"
             />
           </div>
         </Link>
       </div>
 
       {/* ── FEATURED ──────────────────────────────────────────────── */}
-      <div className="px-4 pt-6">
+      <div className="px-4 pt-6 lg:pt-14">
         <div className="flex items-center justify-between mb-3">
-          <h2 className="text-base font-black">Em Destaque</h2>
+          <h2 className="text-base lg:text-3xl font-black tracking-tight">Em Destaque</h2>
           <Link href="/produtos" className="flex items-center gap-0.5 text-xs font-bold text-[#1D4ED8]">
             Ver todos <ChevronRight size={14} />
           </Link>
         </div>
-        <div className="grid grid-cols-2 gap-3 stagger">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-6 stagger">
           {loading
             ? [1,2,3,4].map(i => <ProductSkeleton key={i} />)
             : featured.map((p, i) => <ProductCard key={p.id} product={p} index={i} />)
@@ -380,7 +395,7 @@ export default function Index() {
       </div>
 
       {/* ── RATING STRIP ──────────────────────────────────────────── */}
-      <div className="px-4 pt-6">
+      <div className="px-4 pt-6 lg:pt-14">
         <div className="bg-white rounded-2xl p-4 flex items-center gap-4">
           <div className="text-center flex-shrink-0">
             <p className="text-3xl font-black text-black">4.8</p>

@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { useSearch } from "wouter";
 import { Search, X, SlidersHorizontal } from "lucide-react";
 import { useProducts, useCategories } from "@/lib/useProducts";
@@ -38,6 +38,8 @@ export default function Products() {
   const [sortBy, setSortBy] = useState("default");
   const [showSort, setShowSort] = useState(false);
 
+  useEffect(() => { setSearch(urlSearch); setSelectedCategory(urlCategory); }, [urlSearch, urlCategory]);
+
   const filtered = useMemo(() => {
     let list = [...products];
     if (search.trim()) {
@@ -55,10 +57,10 @@ export default function Products() {
       case "rating": list.sort((a, b) => b.rating - a.rating); break;
     }
     return list;
-  }, [search, selectedCategory, sortBy]);
+  }, [products, search, selectedCategory, sortBy]);
 
   return (
-    <div className="pb-safe page-enter">
+    <div className="pb-safe page-enter max-w-[1280px] mx-auto lg:px-8 lg:pt-8">
       {/* Search bar */}
       <div className="px-4 pt-3 pb-3">
         <div className="relative">
@@ -147,7 +149,7 @@ export default function Products() {
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-2 gap-3 pb-4">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 lg:gap-6 pb-4">
             {loading
               ? [1,2,3,4,5,6].map(i => <ProductSkeleton key={i} />)
               : filtered.map((p, i) => <ProductCard key={p.id} product={p} index={i} />)
