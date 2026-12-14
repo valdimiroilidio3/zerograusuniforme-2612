@@ -30,6 +30,7 @@ const AdminCustomOrders = lazy(() => import("./pages/admin-custom-orders"));
 // Layout components
 import Navbar from "./components/Navbar";
 import BottomNav from "./components/BottomNav";
+import Footer from "./components/Footer";
 
 const PAGE_TITLES: Record<string, string> = {
   "/produtos":        "Produtos",
@@ -83,6 +84,7 @@ function StorefrontLayout({ children }: { children: React.ReactNode }) {
     return (
       <>
         <main>{children}</main>
+        <Footer compactOnMobile />
         <WhatsAppFAB />
         <BottomNav />
       </>
@@ -93,6 +95,7 @@ function StorefrontLayout({ children }: { children: React.ReactNode }) {
     <>
       <Navbar title={title} back={showBack ? "/" : undefined} />
       <main>{children}</main>
+      <Footer compactOnMobile={location === "/carrinho" || location === "/personalizados"} />
       <WhatsAppFAB />
       <BottomNav />
     </>
