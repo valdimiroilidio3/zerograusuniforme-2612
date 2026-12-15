@@ -6,6 +6,7 @@ import { loadSettings, waUrl } from "./lib/settings";
 
 // Storefront pages (eager — carregam na visita inicial)
 import Index from "./pages/index";
+import ColecaoCamisas from "./pages/colecao-camisas";
 import Products from "./pages/products";
 import ProductDetail from "./pages/product-detail";
 import Cart from "./pages/cart";
@@ -29,9 +30,11 @@ const AdminCustomOrders = lazy(() => import("./pages/admin-custom-orders"));
 // Layout components
 import Navbar from "./components/Navbar";
 import BottomNav from "./components/BottomNav";
+import Footer from "./components/Footer";
 
 const PAGE_TITLES: Record<string, string> = {
   "/produtos":        "Produtos",
+  "/colecao-escolar": "Coleção escolar",
   "/carrinho":        "Carrinho",
   "/escolas":         "Escolas",
   "/personalizados":  "Personalizados",
@@ -81,6 +84,7 @@ function StorefrontLayout({ children }: { children: React.ReactNode }) {
     return (
       <>
         <main>{children}</main>
+        <Footer compactOnMobile />
         <WhatsAppFAB />
         <BottomNav />
       </>
@@ -91,6 +95,7 @@ function StorefrontLayout({ children }: { children: React.ReactNode }) {
     <>
       <Navbar title={title} back={showBack ? "/" : undefined} />
       <main>{children}</main>
+      <Footer compactOnMobile={location === "/carrinho" || location === "/personalizados"} />
       <WhatsAppFAB />
       <BottomNav />
     </>
@@ -145,6 +150,7 @@ function AppRoutes() {
       <Switch>
         <Route path="/" component={Index} />
         <Route path="/produtos" component={Products} />
+        <Route path="/colecao-escolar" component={ColecaoCamisas} />
         <Route path="/produto/:id" component={ProductDetail} />
         <Route path="/carrinho" component={Cart} />
         <Route path="/escolas" component={Schools} />
